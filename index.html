@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIDO — Trouvez votre espace idéal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #07080f;
+  --bg2: #0d0f1a;
+  --bg3: #121525;
+  --card: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.07);
+  --gold: #c9a84c;
+  --gold2: #f0d080;
+  --gold-dim: rgba(201,168,76,0.15);
+  --white: #f4f1eb;
+  --muted: #7a7d91;
+  --accent: #4f8ef7;
+  --accent2: #7b5ea7;
+  --red: #e05555;
+  --green: #4ecb71;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --r: 16px;
+  --r2: 24px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+button { cursor: pointer; font-family: var(--font-body); border: none; outline: none; }
+input, select, textarea { font-family: var(--font-body); outline: none; border: none; }
+
+/* ─── UTILS ─── */
+.gold { color: var(--gold); }
+.muted { color: var(--muted); }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--gold-dim); color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 3px 10px; border-radius: 30px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+.tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--card-border);
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 5%;
+  background: rgba(7,8,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  transition: all .3s;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; letter-spacing: .5px;
+  color: var(--muted); transition: color .2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--r);
+  font-size: 13px; font-weight: 600; letter-spacing: .3px;
+  transition: all .25s; cursor: pointer;
+}
+.btn-ghost {
+  background: transparent; color: var(--white);
+  border: 1px solid var(--card-border);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: #07080f; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 4px 20px rgba(79,142,247,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); background: #3a7de8; }
+.avatar-nav {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover; cursor: pointer;
+}
+.notif-dot {
+  position: absolute; top: -2px; right: -2px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); border: 2px solid var(--bg);
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 120px 5% 80px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79,142,247,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(123,94,167,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 20% 60%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  z-index: 0;
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: .03;
+  background-image:
+    linear-gradient(var(--white) 1px, transparent 1px),
+    linear-gradient(90deg, var(--white) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 300; line-height: 1.05;
+  margin-bottom: 20px; letter-spacing: -1px;
+}
+.hero-title span {
+  font-weight: 700; font-style: italic;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, var(--accent) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: 17px; color: var(--muted); max-width: 540px; margin: 0 auto 48px;
+  font-weight: 300; line-height: 1.7;
+}
+.search-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 12px 12px 12px 20px;
+  display: flex; align-items: center; gap: 8px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  flex-wrap: wrap;
+  max-width: 750px; margin: 0 auto 32px;
+}
+.search-field {
+  display: flex; flex-direction: column; gap: 2px;
+  flex: 1; min-width: 120px; padding: 8px 16px;
+  border-right: 1px solid var(--card-border);
+}
+.search-field:last-of-type { border-right: none; }
+.search-field label { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.search-field input, .search-field select {
+  background: transparent; color: var(--white);
+  font-size: 14px; font-weight: 500; width: 100%;
+}
+.search-field select option { background: var(--bg2); }
+.search-btn {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: var(--bg); font-weight: 700; font-size: 14px;
+  padding: 16px 28px; border-radius: 12px;
+  border: none; cursor: pointer; white-space: nowrap;
+  transition: all .2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.search-btn:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+.hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* ─── STATS ─── */
+.stats-bar {
+  background: var(--bg2);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  padding: 32px 5%;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  text-align: center; gap: 20px;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 12px; color: var(--muted); letter-spacing: .5px; margin-top: 4px; }
+
+/* ─── SECTION ─── */
+.section { padding: 80px 5%; }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px); font-weight: 600; line-height: 1.1;
+}
+.section-title span { color: var(--gold); font-style: italic; }
+
+/* ─── FILTERS ─── */
+.filters { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 8px 20px; border-radius: 30px;
+  font-size: 13px; font-weight: 500;
+  background: var(--card); border: 1px solid var(--card-border);
+  color: var(--muted); transition: all .2s; cursor: pointer;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold-dim); border-color: rgba(201,168,76,0.4); color: var(--gold);
+}
+
+/* ─── CARDS ─── */
+.listings-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.listing-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r2); overflow: hidden;
+  transition: all .3s; cursor: pointer; position: relative;
+}
+.listing-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.card-img {
+  position: relative; height: 220px; overflow: hidden;
+}
+.card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s;
+}
+.listing-card:hover .card-img img { transform: scale(1.06); }
+.card-fav {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(7,8,15,0.7); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 14px; transition: all .2s; border: 1px solid rgba(255,255,255,0.1);
+}
+.card-fav:hover, .card-fav.active { color: var(--red); border-color: var(--red); }
+.card-type-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+}
+.card-body { padding: 18px 20px 20px; }
+.card-price {
+  display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px;
+}
+.card-price-num {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 700; color: var(--gold);
+}
+.card-price-per { font-size: 12px; color: var(--muted); }
+.card-title {
+  font-size: 16px; font-weight: 600; margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-location { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.card-meta { display: flex; gap: 16px; padding-top: 14px; border-top: 1px solid var(--card-border); }
+.card-meta-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.card-meta-item i { color: var(--gold); font-size: 11px; }
+.card-rating { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; }
+.card-rating i { color: var(--gold); font-size: 11px; }
+.card-verified {
+  position: absolute; bottom: 14px; right: 14px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(78,203,113,0.15); border: 1px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green); font-size: 10px;
+}
+
+/* ─── HOTEL CARDS ─── */
+.hotel-card {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--r2); overflow: hidden; transition: all .3s; cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.hotel-card:hover { transform: translateY(-4px); border-color: rgba(79,142,247,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.hotel-img { position: relative; height: 180px; overflow: hidden; }
+.hotel-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.hotel-card:hover .hotel-img img { transform: scale(1.05); }
+.hotel-stars { display: flex; gap: 2px; }
+.hotel-stars i { color: var(--gold); font-size: 10px; }
+.hotel-amenities { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.amenity { font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); padding: 3px 10px; border-radius: 20px; display: flex; align-items: center; gap: 4px; }
+.amenity i { color: var(--accent); font-size: 9px; }
+
+/* ─── HOW IT WORKS ─── */
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.how-step {
+  text-align: center; padding: 40px 24px;
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--r2); position: relative; transition: all .3s;
+}
+.how-step:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+.how-num {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: var(--bg); font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+.how-icon { font-size: 32px; margin-bottom: 16px; }
+.how-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.how-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.testimonial {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--r2); padding: 28px;
+}
+.test-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.test-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.test-name { font-weight: 600; font-size: 14px; }
+.test-sub { font-size: 12px; color: var(--muted); }
+.test-text { font-size: 14px; color: rgba(244,241,235,0.8); line-height: 1.7; font-style: italic; }
+.test-stars { display: flex; gap: 2px; margin-top: 14px; }
+.test-stars i { color: var(--gold); font-size: 12px; }
+
+/* ─── CTA BANNER ─── */
+.cta-banner {
+  margin: 0 5% 80px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(79,142,247,0.1));
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 28px; padding: 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.1), transparent 70%);
+  pointer-events: none;
+}
+.cta-title { font-family: var(--font-display); font-size: clamp(24px, 4vw, 40px); font-weight: 600; margin-bottom: 12px; }
+.cta-sub { color: var(--muted); font-size: 15px; max-width: 400px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--card-border);
+  padding: 60px 5% 30px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: var(--muted); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid var(--card-border); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-bottom p { font-size: 12px; color: var(--muted); }
+.socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--card-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 14px; transition: all .2s;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ─── MODALS ─── */
+.overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(7,8,15,0.9);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 28px; max-width: 480px; width: 100%;
+  padding: 40px; position: relative; max-height: 90vh; overflow-y: auto;
+  transform: translateY(20px); transition: transform .3s;
+}
+.overlay.show .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--card-border);
+  color: var(--muted); font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .2s;
+}
+.modal-close:hover { color: var(--white); border-color: rgba(255,255,255,0.2); }
+.modal-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 8px; }
+.modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .5px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+.form-input {
+  width: 100%; padding: 14px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--card-border);
+  border-radius: 12px; color: var(--white); font-size: 14px;
+  transition: all .2s;
+}
+.form-input:focus { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+.form-input::placeholder { color: var(--muted); }
+.google-btn {
+  width: 100%; padding: 14px 20px;
+  background: #fff; color: #333; font-weight: 600; font-size: 14px;
+  border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  cursor: pointer; transition: all .2s; margin-bottom: 16px; border: none;
+}
+.google-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+.google-btn img { width: 18px; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
+.divider span { font-size: 12px; color: var(--muted); }
+.btn-full { width: 100%; padding: 15px; border-radius: 12px; font-size: 15px; }
+.link-btn { background: none; color: var(--gold); font-size: 13px; cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+
+/* ─── LISTING DETAIL MODAL ─── */
+.detail-modal { max-width: 720px; padding: 0; overflow: hidden; }
+.detail-imgs {
+  display: grid; grid-template-columns: 2fr 1fr;
+  height: 280px; gap: 3px;
+}
+.detail-imgs img { width: 100%; height: 100%; object-fit: cover; }
+.detail-imgs img:first-child { border-radius: 0; }
+.detail-right-imgs { display: grid; grid-rows: 1fr 1fr; gap: 3px; }
+.detail-right-imgs img { height: 139px; }
+.detail-body { padding: 28px; }
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.detail-price-block { text-align: right; }
+.detail-price { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--gold); }
+.host-row { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--card); border-radius: var(--r); border: 1px solid var(--card-border); margin: 20px 0; }
+.host-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.host-info { flex: 1; }
+.host-name { font-weight: 600; font-size: 14px; }
+.host-sub { font-size: 12px; color: var(--muted); }
+.detail-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.feature-item { display: flex; align-items: center; gap: 8px; padding: 12px; background: var(--card); border-radius: var(--r); border: 1px solid var(--card-border); font-size: 13px; }
+.feature-item i { color: var(--gold); width: 16px; text-align: center; }
+.detail-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+/* ─── PROFILE MODAL ─── */
+.profile-cover {
+  height: 160px; position: relative; overflow: hidden; border-radius: 28px 28px 0 0;
+  background: linear-gradient(135deg, #1a1f3a, #0d0f1a);
+}
+.profile-cover img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar-wrap { position: absolute; bottom: -40px; left: 28px; }
+.profile-avatar-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg2); }
+.profile-body { padding: 56px 28px 28px; }
+.profile-name { font-family: var(--font-display); font-size: 24px; font-weight: 600; }
+.profile-tabs { display: flex; border-bottom: 1px solid var(--card-border); margin: 20px 0; }
+.profile-tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s; }
+.profile-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ─── MESSAGES MODAL ─── */
+.messages-modal { max-width: 640px; padding: 0; display: flex; height: 520px; overflow: hidden; }
+.msg-sidebar { width: 220px; border-right: 1px solid var(--card-border); overflow-y: auto; }
+.msg-sidebar-header { padding: 20px 16px; border-bottom: 1px solid var(--card-border); font-weight: 600; font-size: 14px; }
+.msg-contact { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; transition: background .2s; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.msg-contact:hover, .msg-contact.active { background: var(--card); }
+.msg-contact-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.msg-contact-name { font-size: 13px; font-weight: 600; }
+.msg-contact-preview { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg-unread { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.msg-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.msg-header { padding: 16px 20px; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; gap: 10px; }
+.msg-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg-bubble { max-width: 70%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; }
+.msg-bubble.them { background: var(--card); border: 1px solid var(--card-border); align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg-bubble.me { background: linear-gradient(135deg, var(--accent), #3a7de8); align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg-time { font-size: 10px; color: var(--muted); margin-top: 3px; }
+.msg-input-area { padding: 12px; border-top: 1px solid var(--card-border); display: flex; gap: 8px; align-items: center; }
+.msg-input { flex: 1; background: var(--card); border: 1px solid var(--card-border); border-radius: 20px; padding: 10px 16px; color: var(--white); font-size: 13px; }
+.msg-send-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+
+/* ─── BOOKING MODAL ─── */
+.booking-modal { max-width: 440px; }
+.booking-sum { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r); padding: 16px; margin-bottom: 20px; }
+.booking-sum-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px; }
+.booking-sum-row.total { border-top: 1px solid var(--card-border); margin-top: 8px; padding-top: 12px; font-weight: 700; font-size: 16px; }
+.booking-sum-row.total span:last-child { color: var(--gold); }
+
+/* ─── POST ANNONCE MODAL ─── */
+.post-modal { max-width: 560px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.img-upload {
+  width: 100%; min-height: 100px;
+  border: 2px dashed var(--card-border); border-radius: var(--r);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer; transition: all .2s; padding: 20px;
+}
+.img-upload:hover { border-color: var(--gold); background: var(--gold-dim); }
+.img-upload i { font-size: 24px; color: var(--muted); }
+.img-upload span { font-size: 13px; color: var(--muted); }
+.img-preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.img-preview-item { aspect-ratio: 1; border-radius: 8px; background: var(--card); border: 1px solid var(--card-border); overflow: hidden; position: relative; }
+.img-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── NOTIFICATIONS ─── */
+.notif-panel {
+  position: fixed; top: 72px; right: 20px; z-index: 1500;
+  width: 320px; background: var(--bg2);
+  border: 1px solid var(--card-border); border-radius: 20px;
+  overflow: hidden; box-shadow: var(--shadow);
+  transform: translateY(-10px) scale(.96); opacity: 0; pointer-events: none;
+  transition: all .25s;
+}
+.notif-panel.show { transform: none; opacity: 1; pointer-events: all; }
+.notif-panel-header { padding: 16px 20px; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; }
+.notif-panel-header h4 { font-size: 14px; font-weight: 600; }
+.notif-item { display: flex; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.03); cursor: pointer; transition: background .2s; }
+.notif-item:hover { background: var(--card); }
+.notif-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+.notif-icon.gold { background: var(--gold-dim); color: var(--gold); }
+.notif-icon.blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+.notif-icon.green { background: rgba(78,203,113,0.15); color: var(--green); }
+.notif-text { font-size: 13px; line-height: 1.5; flex: 1; }
+.notif-text span { font-weight: 600; }
+.notif-time { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 3000;
+  background: var(--bg2); border: 1px solid var(--green);
+  border-radius: 14px; padding: 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow); font-size: 14px; font-weight: 500;
+  transform: translateY(100px); opacity: 0; transition: all .3s;
+  pointer-events: none;
+}
+.toast.show { transform: none; opacity: 1; }
+.toast i { color: var(--green); }
+
+/* ─── USER DROPDOWN ─── */
+.user-dropdown {
+  position: fixed; top: 72px; right: 20px; z-index: 1500;
+  width: 220px; background: var(--bg2);
+  border: 1px solid var(--card-border); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--shadow);
+  transform: translateY(-10px) scale(.96); opacity: 0; pointer-events: none;
+  transition: all .25s;
+}
+.user-dropdown.show { transform: none; opacity: 1; pointer-events: all; }
+.dd-user { padding: 16px; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; gap: 10px; }
+.dd-user img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.dd-user-name { font-weight: 600; font-size: 13px; }
+.dd-user-email { font-size: 11px; color: var(--muted); }
+.dd-item { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; transition: background .2s; font-size: 13px; color: var(--muted); }
+.dd-item:hover { background: var(--card); color: var(--white); }
+.dd-item i { width: 16px; text-align: center; font-size: 13px; color: var(--gold); }
+.dd-divider { height: 1px; background: var(--card-border); margin: 4px 0; }
+.dd-logout { color: var(--red); }
+.dd-logout i { color: var(--red); }
+
+/* ─── MAP SECTION ─── */
+.map-section { position: relative; height: 400px; border-radius: 28px; overflow: hidden; margin: 0 5% 80px; }
+.map-bg {
+  width: 100%; height: 100%;
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--muted);
+  position: relative;
+}
+.map-overlay-ui {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0%, transparent 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 40px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.map-pin {
+  position: absolute; cursor: pointer;
+  transform: translate(-50%, -100%);
+  transition: transform .2s;
+}
+.map-pin:hover { transform: translate(-50%, -110%); }
+.map-pin-inner {
+  background: var(--gold); color: var(--bg); font-size: 12px; font-weight: 700;
+  padding: 6px 12px; border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(201,168,76,0.5);
+  white-space: nowrap;
+}
+.map-pin-inner::after {
+  content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid var(--gold);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .cta-banner { flex-direction: column; text-align: center; }
+  .cta-banner .cta-sub { max-width: 100%; }
+  .messages-modal { flex-direction: column; height: auto; }
+  .msg-sidebar { width: 100%; height: 120px; }
+  .detail-imgs { grid-template-columns: 1fr; height: 200px; }
+  .detail-right-imgs { display: none; }
+  .detail-features { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .search-box { padding: 12px; }
+  .search-field { border-right: none; border-bottom: 1px solid var(--card-border); padding: 8px 0; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .6; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero-content > * { animation: fadeInUp .8s both; }
+.hero-content > *:nth-child(1) { animation-delay: .1s; }
+.hero-content > *:nth-child(2) { animation-delay: .25s; }
+.hero-content > *:nth-child(3) { animation-delay: .4s; }
+.hero-content > *:nth-child(4) { animation-delay: .5s; }
+.hero-content > *:nth-child(5) { animation-delay: .6s; }
+
+.floating { animation: float 4s ease-in-out infinite; }
+
+/* ─── NAV USER SECTION ─── */
+.nav-user { position: relative; display: flex; align-items: center; gap: 8px; }
+.nav-notif-btn { position: relative; width: 36px; height: 36px; border-radius: 10px; background: var(--card); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; cursor: pointer; transition: all .2s; }
+.nav-notif-btn:hover { border-color: var(--gold); color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAV ═══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-logo">NIDO</div>
+  <div class="nav-links">
+    <a href="#" onclick="scrollToSection('listings')">Logements</a>
+    <a href="#" onclick="scrollToSection('hotels')">Hôtels</a>
+    <a href="#" onclick="scrollToSection('how')">Comment ça marche</a>
+    <a href="#" onclick="scrollToSection('map-sec')">Carte</a>
+  </div>
+  <div class="nav-actions" id="nav-actions">
+    <button class="btn btn-ghost" onclick="openModal('login-modal')">Se connecter</button>
+    <button class="btn btn-gold" onclick="openModal('register-modal')">Créer un compte</button>
+  </div>
+  <div class="nav-user" id="nav-user" style="display:none;">
+    <button class="btn btn-gold btn" onclick="openModal('post-modal')"><i class="fas fa-plus"></i> Publier</button>
+    <button class="nav-notif-btn" onclick="toggleNotif()" id="notif-btn">
+      <i class="fas fa-bell"></i>
+      <span class="notif-dot"></span>
+    </button>
+    <img src="https://i.pravatar.cc/80?img=11" alt="profil" class="avatar-nav" onclick="toggleDropdown()">
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="badge"><i class="fas fa-star"></i> +12 000 annonces vérifiées</span>
+    </div>
+    <h1 class="hero-title">Trouvez votre<br><span>espace idéal</span></h1>
+    <p class="hero-sub">Appartements, maisons ou hôtels — explorez des milliers d'offres près de chez vous, comparez, contactez et réservez en quelques clics.</p>
+    <div class="search-box">
+      <div class="search-field">
+        <label>Ville / Lieu</label>
+        <input type="text" placeholder="Paris, Dakar, Abidjan...">
+      </div>
+      <div class="search-field">
+        <label>Type</label>
+        <select>
+          <option>Tous types</option>
+          <option>Appartement</option>
+          <option>Maison</option>
+          <option>Hôtel</option>
+          <option>Studio</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Budget max</label>
+        <input type="text" placeholder="Illimité">
+      </div>
+      <button class="search-btn" onclick="showToast('Recherche lancée...')">
+        <i class="fas fa-search"></i> Rechercher
+      </button>
+    </div>
+    <div class="hero-tags">
+      <span class="tag" style="cursor:pointer" onclick="filterListings('Appartement')">🏢 Appartements</span>
+      <span class="tag" style="cursor:pointer" onclick="filterListings('Maison')">🏡 Maisons</span>
+      <span class="tag" style="cursor:pointer" onclick="filterListings('Hôtel')">🏨 Hôtels</span>
+      <span class="tag" style="cursor:pointer">🏊 Avec piscine</span>
+      <span class="tag" style="cursor:pointer">🐾 Animaux acceptés</span>
+      <span class="tag" style="cursor:pointer">🌿 Proche nature</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ STATS ═════════════════ -->
+<div class="stats-bar">
+  <div><div class="stat-num">12K+</div><div class="stat-label">Annonces actives</div></div>
+  <div><div class="stat-num">98%</div><div class="stat-label">Clients satisfaits</div></div>
+  <div><div class="stat-num">340+</div><div class="stat-label">Villes couvertes</div></div>
+  <div><div class="stat-num">4.9★</div><div class="stat-label">Note moyenne</div></div>
+</div>
+
+<!-- ═════════════════ LISTINGS ═════════════════ -->
+<section class="section" id="listings">
+  <div class="section-header">
+    <div>
+      <div class="badge" style="margin-bottom:10px">Logements</div>
+      <h2 class="section-title">Annonces <span>récentes</span></h2>
+    </div>
+    <a href="#" class="btn btn-ghost">Voir tout <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" onclick="filterListings('Tous')">Tous</button>
+    <button class="filter-btn" onclick="filterListings('Appartement')">Appartements</button>
+    <button class="filter-btn" onclick="filterListings('Maison')">Maisons</button>
+    <button class="filter-btn" onclick="filterListings('Studio')">Studios</button>
+    <button class="filter-btn" onclick="filterListings('Villa')">Villas</button>
+  </div>
+  <div class="listings-grid" id="listings-grid"></div>
+</section>
+
+<!-- ═════════════════ MAP ═════════════════ -->
+<div class="map-section" id="map-sec">
+  <div class="map-bg">
+    <div class="map-overlay-ui">
+      <p style="font-size:20px;margin-bottom:8px">🗺️</p>
+      <p style="font-weight:600;color:var(--white)">Explorer sur la carte</p>
+      <p style="font-size:13px">Visualisez les annonces autour de vous</p>
+      <button class="btn btn-gold" style="margin-top:8px" onclick="showToast('Carte interactive disponible avec la version Pro')">
+        <i class="fas fa-map-marker-alt"></i> Activer la carte
+      </button>
+    </div>
+    <div class="map-pin" style="top:40%;left:30%">
+      <div class="map-pin-inner">95 000 XOF</div>
+    </div>
+    <div class="map-pin" style="top:55%;left:55%" onclick="openModal('detail-modal')">
+      <div class="map-pin-inner" style="background:var(--accent);box-shadow:0 4px 16px rgba(79,142,247,0.5);">120 000 XOF</div>
+    </div>
+    <div class="map-pin" style="top:30%;left:65%">
+      <div class="map-pin-inner">85 000 XOF</div>
+    </div>
+    <div class="map-pin" style="top:65%;left:20%">
+      <div class="map-pin-inner">200 000 XOF</div>
+    </div>
+    <div class="map-pin" style="top:25%;left:45%">
+      <div class="map-pin-inner">150 000 XOF</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════ HÔTELS ═════════════════ -->
+<section class="section" id="hotels">
+  <div class="section-header">
+    <div>
+      <div class="badge" style="margin-bottom:10px;background:rgba(79,142,247,0.1);border-color:rgba(79,142,247,0.3);color:var(--accent)">Hôtels & Séjours</div>
+      <h2 class="section-title">Réservez votre <span>chambre</span></h2>
+    </div>
+    <a href="#" class="btn btn-ghost">Voir tout <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="listings-grid" id="hotels-grid"></div>
+</section>
+
+<!-- ═════════════════ HOW IT WORKS ═════════════════ -->
+<section class="section" id="how">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Comment ça <span>marche</span></h2>
+    </div>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-icon">🔍</div>
+      <div class="how-title">Cherchez</div>
+      <div class="how-desc">Entrez votre ville, choisissez le type de logement, filtrez par budget et disponibilité.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-icon">🔎</div>
+      <div class="how-title">Comparez</div>
+      <div class="how-desc">Consultez les photos, descriptions, avis et tarifs pour faire le meilleur choix.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-icon">💬</div>
+      <div class="how-title">Contactez</div>
+      <div class="how-desc">Envoyez un message directement au propriétaire ou à l'hôtel via notre messagerie sécurisée.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <div class="how-icon">📅</div>
+      <div class="how-title">Réservez</div>
+      <div class="how-desc">Choisissez vos dates, confirmez votre réservation et recevez votre confirmation instantanément.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">5</div>
+      <div class="how-icon">⭐</div>
+      <div class="how-title">Évaluez</div>
+      <div class="how-desc">Après votre séjour, partagez votre avis pour aider la communauté NIDO.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ TESTIMONIALS ═════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Ce qu'ils <span>disent</span></h2>
+  </div>
+  <div class="testimonials-grid" id="testimonials-grid"></div>
+</section>
+
+<!-- ═════════════════ CTA BANNER ═════════════════ -->
+<div class="cta-banner">
+  <div>
+    <div class="badge" style="margin-bottom:14px">Propriétaires</div>
+    <div class="cta-title">Publiez votre annonce<br>gratuitement</div>
+    <p class="cta-sub">Rejoignez des milliers de propriétaires qui font confiance à NIDO pour trouver des locataires ou clients sérieux.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px;min-width:200px">
+    <button class="btn btn-gold" style="font-size:15px;padding:16px 32px;" onclick="openModal('post-modal')">
+      <i class="fas fa-plus-circle"></i> Publier une annonce
+    </button>
+    <button class="btn btn-ghost" onclick="openModal('register-modal')">
+      <i class="fab fa-google"></i> Créer un compte
+    </button>
+  </div>
+</div>
+
+<!-- ═════════════════ FOOTER ═════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:32px">NIDO</div>
+      <p>La plateforme de référence pour trouver et proposer des logements, appartements et hôtels dans toute l'Afrique et au-delà.</p>
+      <div class="socials" style="margin-top:16px">
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explorer</h4>
+      <ul>
+        <li><a href="#">Appartements</a></li>
+        <li><a href="#">Maisons à louer</a></li>
+        <li><a href="#">Hôtels</a></li>
+        <li><a href="#">Villas</a></li>
+        <li><a href="#">Studios</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Compte</h4>
+      <ul>
+        <li><a href="#" onclick="openModal('register-modal')">Créer un compte</a></li>
+        <li><a href="#" onclick="openModal('login-modal')">Se connecter</a></li>
+        <li><a href="#">Mon profil</a></li>
+        <li><a href="#" onclick="openModal('post-modal')">Publier</a></li>
+        <li><a href="#">Mes favoris</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Aide</h4>
+      <ul>
+        <li><a href="#">Centre d'aide</a></li>
+        <li><a href="#">Conditions</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">Contactez-nous</a></li>
+        <li><a href="#">Signalement</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NIDO. Tous droits réservés.</p>
+    <p>Fait avec ❤️ pour les chercheurs de logements</p>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════
+     MODALS
+════════════════════════════════════════════ -->
+
+<!-- LOGIN MODAL -->
+<div class="overlay" id="login-modal" onclick="closeOnOverlay(event,'login-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login-modal')"><i class="fas fa-times"></i></button>
+    <h2 class="modal-title">Bon retour 👋</h2>
+    <p class="modal-sub">Connectez-vous pour accéder à vos annonces, messages et réservations.</p>
+    <button class="google-btn" onclick="simulateGoogleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.2l6.7-6.7C35.8 2.4 30.3 0 24 0 14.7 0 6.8 5.5 3 13.5l7.8 6C13 13 18.1 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.7-2.1 5-4.4 6.5l7 5.4c4.1-3.8 6.5-9.3 6.5-16.2z"/><path fill="#FBBC05" d="M10.8 28.5c-.5-1.5-.8-3-.8-4.5s.3-3 .8-4.5l-7.8-6C1.1 16.3 0 20 0 24s1.1 7.7 3 10.5l7.8-6z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7-5.4c-2.1 1.4-4.8 2.2-8.5 2.2-5.9 0-11-3.5-13.2-8.5l-7.8 6C6.8 42.5 14.7 48 24 48z"/></svg>
+      Continuer avec Google
+    </button>
+    <div class="divider"><span>ou</span></div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" class="form-input" placeholder="vous@exemple.com">
+    </div>
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" class="form-input" placeholder="••••••••">
+    </div>
+    <button class="btn btn-gold btn-full" onclick="simulateLogin()">Se connecter</button>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted)">
+      Pas encore de compte ? <button class="link-btn" onclick="closeModal('login-modal');openModal('register-modal')">Créer un compte</button>
+    </p>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="overlay" id="register-modal" onclick="closeOnOverlay(event,'register-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register-modal')"><i class="fas fa-times"></i></button>
+    <h2 class="modal-title">Rejoignez NIDO ✨</h2>
+    <p class="modal-sub">Créez un compte pour publier, réserver, et bien plus encore.</p>
+    <button class="google-btn" onclick="simulateGoogleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.2l6.7-6.7C35.8 2.4 30.3 0 24 0 14.7 0 6.8 5.5 3 13.5l7.8 6C13 13 18.1 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.7-2.1 5-4.4 6.5l7 5.4c4.1-3.8 6.5-9.3 6.5-16.2z"/><path fill="#FBBC05" d="M10.8 28.5c-.5-1.5-.8-3-.8-4.5s.3-3 .8-4.5l-7.8-6C1.1 16.3 0 20 0 24s1.1 7.7 3 10.5l7.8-6z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7-5.4c-2.1 1.4-4.8 2.2-8.5 2.2-5.9 0-11-3.5-13.2-8.5l-7.8 6C6.8 42.5 14.7 48 24 48z"/></svg>
+      S'inscrire avec Google
+    </button>
+    <div class="divider"><span>ou</span></div>
+    <div class="form-row">
+      <div class="form-group"><label>Prénom</label><input class="form-input" placeholder="Jean"></div>
+      <div class="form-group"><label>Nom</label><input class="form-input" placeholder="Dupont"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" class="form-input" placeholder="vous@exemple.com"></div>
+    <div class="form-group"><label>Téléphone</label><input class="form-input" placeholder="+221 XX XXX XX XX"></div>
+    <div class="form-group"><label>Mot de passe</label><input type="password" class="form-input" placeholder="••••••••"></div>
+    <button class="btn btn-gold btn-full" onclick="simulateLogin()">Créer mon compte</button>
+    <p style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted)">
+      En vous inscrivant, vous acceptez nos <a href="#" style="color:var(--gold)">Conditions d'utilisation</a>
+    </p>
+  </div>
+</div>
+
+<!-- LISTING DETAIL MODAL -->
+<div class="overlay" id="detail-modal" onclick="closeOnOverlay(event,'detail-modal')">
+  <div class="modal detail-modal" id="detail-content">
+    <button class="modal-close" onclick="closeModal('detail-modal')" style="top:14px;right:14px;z-index:10"><i class="fas fa-times"></i></button>
+    <!-- Filled by JS -->
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="overlay" id="profile-modal" onclick="closeOnOverlay(event,'profile-modal')">
+  <div class="modal" style="padding:0;max-width:560px;overflow:hidden">
+    <button class="modal-close" onclick="closeModal('profile-modal')" style="top:14px;right:14px;z-index:10;background:rgba(7,8,15,0.6)"><i class="fas fa-times"></i></button>
+    <div class="profile-cover">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="">
+      <div class="profile-avatar-wrap">
+        <img src="https://i.pravatar.cc/80?img=11" class="profile-avatar-img" alt="">
+      </div>
+    </div>
+    <div class="profile-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="profile-name">Amadou Diallo</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px">amadou.diallo@gmail.com</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <span class="badge"><i class="fas fa-check-circle"></i> Vérifié</span>
+            <span class="tag">Propriétaire</span>
+            <span class="tag">Membre depuis 2023</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost" onclick="showToast('Profil modifié')"><i class="fas fa-pen"></i> Modifier</button>
+      </div>
+      <p style="margin-top:16px;font-size:14px;color:var(--muted);line-height:1.7">Propriétaire immobilier basé à Dakar. Je loue des appartements modernes dans les quartiers résidentiels. Disponible 7j/7 pour répondre à vos questions.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px">
+        <div style="text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:14px">
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--gold)">8</div>
+          <div style="font-size:11px;color:var(--muted)">Annonces</div>
+        </div>
+        <div style="text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:14px">
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--gold)">47</div>
+          <div style="font-size:11px;color:var(--muted)">Locations</div>
+        </div>
+        <div style="text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:14px">
+          <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--gold)">4.9★</div>
+          <div style="font-size:11px;color:var(--muted)">Note</div>
+        </div>
+      </div>
+      <div class="profile-tabs">
+        <div class="profile-tab active">Mes annonces</div>
+        <div class="profile-tab" onclick="switchTab(this)">Avis reçus</div>
+        <div class="profile-tab" onclick="switchTab(this)">Favoris</div>
+        <div class="profile-tab" onclick="openMessagesFromProfile()">Messages</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px" id="profile-annonces">
+        <div style="display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:12px;cursor:pointer" onclick="openModal('detail-modal')">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=80&h=80&fit=crop" style="width:56px;height:56px;border-radius:10px;object-fit:cover">
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:600">Appart moderne — Plateau</div>
+            <div style="font-size:12px;color:var(--muted)">120 000 XOF/mois · 3 pièces</div>
+          </div>
+          <span class="badge" style="background:rgba(78,203,113,0.15);border-color:var(--green);color:var(--green)">Actif</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:12px;cursor:pointer">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=80&h=80&fit=crop" style="width:56px;height:56px;border-radius:10px;object-fit:cover">
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:600">Villa avec jardin — Almadies</div>
+            <div style="font-size:12px;color:var(--muted)">350 000 XOF/mois · 6 pièces</div>
+          </div>
+          <span class="badge" style="background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.4);color:var(--gold)">Loué</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGES MODAL -->
+<div class="overlay" id="messages-modal" onclick="closeOnOverlay(event,'messages-modal')">
+  <div class="modal messages-modal">
+    <div class="msg-sidebar">
+      <div class="msg-sidebar-header">Messages</div>
+      <div class="msg-contact active" onclick="selectContact(this, 'Sophie Martin', 'https://i.pravatar.cc/80?img=5')">
+        <img src="https://i.pravatar.cc/80?img=5" class="msg-contact-avatar">
+        <div style="flex:1;min-width:0">
+          <div class="msg-contact-name">Sophie Martin</div>
+          <div class="msg-contact-preview">Bonjour, est-ce disponible...</div>
+        </div>
+        <div class="msg-unread"></div>
+      </div>
+      <div class="msg-contact" onclick="selectContact(this, 'Hôtel Étoile', 'https://i.pravatar.cc/80?img=32')">
+        <img src="https://i.pravatar.cc/80?img=32" class="msg-contact-avatar">
+        <div style="flex:1;min-width:0">
+          <div class="msg-contact-name">Hôtel Étoile</div>
+          <div class="msg-contact-preview">Votre réservation est confirmée</div>
+        </div>
+      </div>
+      <div class="msg-contact" onclick="selectContact(this, 'Karim Ouédraogo', 'https://i.pravatar.cc/80?img=15')">
+        <img src="https://i.pravatar.cc/80?img=15" class="msg-contact-avatar">
+        <div style="flex:1;min-width:0">
+          <div class="msg-contact-name">Karim Ouédraogo</div>
+          <div class="msg-contact-preview">Merci pour l'info !</div>
+        </div>
+      </div>
+      <div class="msg-contact" onclick="selectContact(this, 'Fatou Ndiaye', 'https://i.pravatar.cc/80?img=9')">
+        <img src="https://i.pravatar.cc/80?img=9" class="msg-contact-avatar">
+        <div style="flex:1;min-width:0">
+          <div class="msg-contact-name">Fatou Ndiaye</div>
+          <div class="msg-contact-preview">Le loyer est payé</div>
+        </div>
+      </div>
+    </div>
+    <div class="msg-main">
+      <div class="msg-header">
+        <img src="https://i.pravatar.cc/80?img=5" style="width:32px;height:32px;border-radius:50%;object-fit:cover">
+        <div>
+          <div style="font-size:13px;font-weight:600" id="msg-contact-name">Sophie Martin</div>
+          <div style="font-size:11px;color:var(--green)">En ligne</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('messages-modal')" style="position:relative;top:0;right:0;margin-left:auto"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="msg-messages" id="msg-messages">
+        <div>
+          <div class="msg-bubble them">Bonjour ! Est-ce que l'appartement au Plateau est encore disponible ?</div>
+          <div class="msg-time">10:24</div>
+        </div>
+        <div style="align-self:flex-end">
+          <div class="msg-bubble me">Oui, il est toujours disponible ! Pour quelle période vous intéressez-vous ?</div>
+          <div class="msg-time" style="text-align:right">10:26</div>
+        </div>
+        <div>
+          <div class="msg-bubble them">Je cherche pour le mois prochain, environ 6 mois. Peut-on visiter ?</div>
+          <div class="msg-time">10:28</div>
+        </div>
+        <div style="align-self:flex-end">
+          <div class="msg-bubble me">Bien sûr ! Je suis disponible samedi entre 10h et 16h. Ça vous convient ?</div>
+          <div class="msg-time" style="text-align:right">10:30</div>
+        </div>
+      </div>
+      <div class="msg-input-area">
+        <input class="msg-input" placeholder="Écrire un message..." id="msg-input" onkeypress="sendOnEnter(event)">
+        <button class="msg-send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="booking-modal" onclick="closeOnOverlay(event,'booking-modal')">
+  <div class="modal booking-modal">
+    <button class="modal-close" onclick="closeModal('booking-modal')"><i class="fas fa-times"></i></button>
+    <h2 class="modal-title">Réserver 📅</h2>
+    <p class="modal-sub" id="booking-title">Appartement moderne — Plateau</p>
+    <div class="form-row">
+      <div class="form-group"><label>Date d'arrivée</label><input type="date" class="form-input" id="checkin"></div>
+      <div class="form-group"><label>Date de départ</label><input type="date" class="form-input" id="checkout"></div>
+    </div>
+    <div class="form-group">
+      <label>Nombre de personnes</label>
+      <select class="form-input">
+        <option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4+</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Message pour le propriétaire</label><textarea class="form-input" rows="3" placeholder="Présentez-vous brièvement..."></textarea></div>
+    <div class="booking-sum">
+      <div class="booking-sum-row"><span>120 000 XOF × 1 mois</span><span>120 000 XOF</span></div>
+      <div class="booking-sum-row"><span>Frais de service</span><span>6 000 XOF</span></div>
+      <div class="booking-sum-row total"><span>Total</span><span>126 000 XOF</span></div>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="confirmBooking()">
+      <i class="fas fa-check-circle"></i> Confirmer la réservation
+    </button>
+  </div>
+</div>
+
+<!-- POST ANNONCE MODAL -->
+<div class="overlay" id="post-modal" onclick="closeOnOverlay(event,'post-modal')">
+  <div class="modal post-modal">
+    <button class="modal-close" onclick="closeModal('post-modal')"><i class="fas fa-times"></i></button>
+    <h2 class="modal-title">Publier une annonce</h2>
+    <p class="modal-sub">Remplissez les informations ci-dessous. Votre annonce sera visible instantanément.</p>
+    <div class="form-group">
+      <label>Type de bien</label>
+      <select class="form-input">
+        <option>Appartement</option><option>Maison</option><option>Studio</option><option>Villa</option><option>Chambre</option><option>Hôtel</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Titre de l'annonce</label><input class="form-input" placeholder="Ex: Appartement moderne 3 pièces vue mer"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Ville</label><input class="form-input" placeholder="Dakar"></div>
+      <div class="form-group"><label>Quartier</label><input class="form-input" placeholder="Plateau"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Prix (XOF/mois)</label><input type="number" class="form-input" placeholder="120 000"></div>
+      <div class="form-group"><label>Surface (m²)</label><input type="number" class="form-input" placeholder="65"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Chambres</label><input type="number" class="form-input" placeholder="3"></div>
+      <div class="form-group"><label>Salles de bain</label><input type="number" class="form-input" placeholder="1"></div>
+    </div>
+    <div class="form-group"><label>Description</label><textarea class="form-input" rows="3" placeholder="Décrivez votre bien..."></textarea></div>
+    <div class="form-group">
+      <label>Photos</label>
+      <div class="img-upload" onclick="showToast('Sélection de fichiers simulée')">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <span>Cliquez pour ajouter des photos (max 10)</span>
+        <span style="font-size:11px;color:var(--muted)">JPG, PNG — 5 Mo max</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> WiFi</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> Parking</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> Climatisation</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> Meublé</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> Gardien</label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--gold)"> Piscine</label>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="publishAnnonce()">
+      <i class="fas fa-rocket"></i> Publier mon annonce
+    </button>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="overlay" id="review-modal" onclick="closeOnOverlay(event,'review-modal')">
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" onclick="closeModal('review-modal')"><i class="fas fa-times"></i></button>
+    <h2 class="modal-title">Laisser un avis ⭐</h2>
+    <p class="modal-sub" id="review-target">Appartement Plateau</p>
+    <div class="form-group">
+      <label>Votre note</label>
+      <div style="display:flex;gap:8px;margin-top:8px" id="star-rating">
+        <i class="fas fa-star" style="font-size:28px;color:var(--gold);cursor:pointer" onclick="setRating(1)"></i>
+        <i class="fas fa-star" style="font-size:28px;color:var(--gold);cursor:pointer" onclick="setRating(2)"></i>
+        <i class="fas fa-star" style="font-size:28px;color:var(--gold);cursor:pointer" onclick="setRating(3)"></i>
+        <i class="fas fa-star" style="font-size:28px;color:var(--gold);cursor:pointer" onclick="setRating(4)"></i>
+        <i class="fas fa-star" style="font-size:28px;color:var(--gold);cursor:pointer" onclick="setRating(5)"></i>
+      </div>
+    </div>
+    <div class="form-group"><label>Titre</label><input class="form-input" placeholder="Résumez votre expérience"></div>
+    <div class="form-group"><label>Commentaire</label><textarea class="form-input" rows="4" placeholder="Partagez votre vécu..."></textarea></div>
+    <button class="btn btn-gold btn-full" onclick="submitReview()">
+      <i class="fas fa-paper-plane"></i> Publier mon avis
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════ NOTIF PANEL ═══════════════════ -->
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-panel-header">
+    <h4>Notifications</h4>
+    <button class="link-btn" onclick="clearNotifs()">Tout lire</button>
+  </div>
+  <div class="notif-item">
+    <div class="notif-icon blue"><i class="fas fa-envelope"></i></div>
+    <div class="notif-text">
+      <span>Sophie Martin</span> vous a envoyé un message<br>
+      <span class="notif-time">Il y a 5 min</span>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-icon gold"><i class="fas fa-calendar-check"></i></div>
+    <div class="notif-text">
+      Nouvelle <span>réservation</span> pour votre appartement Plateau<br>
+      <span class="notif-time">Il y a 1h</span>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-icon green"><i class="fas fa-star"></i></div>
+    <div class="notif-text">
+      <span>Karim O.</span> a laissé un avis 5★ sur votre annonce<br>
+      <span class="notif-time">Il y a 3h</span>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-icon gold"><i class="fas fa-heart"></i></div>
+    <div class="notif-text">
+      Votre annonce a été ajoutée en <span>favoris</span> 12 fois cette semaine<br>
+      <span class="notif-time">Hier</span>
+    </div>
+  </div>
+</div>
+
+<!-- USER DROPDOWN -->
+<div class="user-dropdown" id="user-dropdown">
+  <div class="dd-user">
+    <img src="https://i.pravatar.cc/80?img=11" alt="">
+    <div>
+      <div class="dd-user-name">Amadou Diallo</div>
+      <div class="dd-user-email">amadou@gmail.com</div>
+    </div>
+  </div>
+  <div class="dd-item" onclick="closeDropdown();openModal('profile-modal')"><i class="fas fa-user"></i> Mon profil</div>
+  <div class="dd-item" onclick="closeDropdown();openModal('post-modal')"><i class="fas fa-plus-circle"></i> Publier annonce</div>
+  <div class="dd-item" onclick="closeDropdown();openModal('messages-modal')"><i class="fas fa-envelope"></i> Messages <span style="background:var(--accent);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto">3</span></div>
+  <div class="dd-item" onclick="closeDropdown()"><i class="fas fa-calendar"></i> Mes réservations</div>
+  <div class="dd-item" onclick="closeDropdown()"><i class="fas fa-heart"></i> Mes favoris</div>
+  <div class="dd-item" onclick="closeDropdown()"><i class="fas fa-cog"></i> Paramètres</div>
+  <div class="dd-divider"></div>
+  <div class="dd-item dd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toast-text">Action réussie</span></div>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+// ─── DATA ───
+const listings = [
+  { id:1, type:'Appartement', title:'Appartement moderne au Plateau', location:'Plateau, Dakar', price:'120 000', per:'mois', beds:3, baths:1, area:65, rating:4.9, reviews:42, img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80', verified:true, imgs:['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=300&q=80','https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=300&q=80'], host:{name:'Amadou Diallo',img:'https://i.pravatar.cc/80?img=11',sub:'Propriétaire vérifié · Répond en < 1h'}, features:['WiFi','Parking','Clim','Meublé','Gardien'], desc:'Bel appartement entièrement meublé et climatisé au cœur du Plateau. Salon spacieux, cuisine équipée, chambre principale avec dressing. Idéal pour professionnels.' },
+  { id:2, type:'Maison', title:'Villa de luxe avec piscine', location:'Almadies, Dakar', price:'350 000', per:'mois', beds:5, baths:3, area:250, rating:5.0, reviews:18, img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80', verified:true, imgs:['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80','https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=300&q=80','https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=300&q=80'], host:{name:'Fatou Ndiaye',img:'https://i.pravatar.cc/80?img=9',sub:'Propriétaire vérifié · Répond en < 2h'}, features:['Piscine','WiFi','Parking','Jardin','Gardien'], desc:'Magnifique villa moderne avec piscine privée, jardin tropical et vue sur mer. Tout le confort pour une vie de luxe à Dakar.' },
+  { id:3, type:'Studio', title:'Studio cosy — Mermoz', location:'Mermoz, Dakar', price:'65 000', per:'mois', beds:1, baths:1, area:28, rating:4.7, reviews:31, img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80', verified:false, imgs:['https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=300&q=80','https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=80'], host:{name:'Ibrahima Sow',img:'https://i.pravatar.cc/80?img=22',sub:'Répond en < 3h'}, features:['WiFi','Clim','Meublé'], desc:'Studio tout équipé idéal pour étudiant ou jeune professionnel. Proche de toutes commodités.' },
+  { id:4, type:'Appartement', title:'Grand F4 avec terrasse', location:'Point E, Dakar', price:'180 000', per:'mois', beds:4, baths:2, area:110, rating:4.8, reviews:24, img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80', verified:true, imgs:['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80','https://images.unsplash.com/photo-1533779183510-8748d0f2d7b0?w=300&q=80','https://images.unsplash.com/photo-1562182384-08115de5ee97?w=300&q=80'], host:{name:'Mariama Bah',img:'https://i.pravatar.cc/80?img=47',sub:'Propriétaire vérifié · Répond vite'}, features:['Terrasse','WiFi','Parking','Clim'], desc:'Magnifique appartement 4 pièces avec grande terrasse et vue dégagée. Quartier calme et résidentiel.' },
+  { id:5, type:'Villa', title:'Villa familiale avec jardin', location:'Sacré-Cœur, Dakar', price:'250 000', per:'mois', beds:4, baths:2, area:180, rating:4.6, reviews:11, img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80', verified:true, imgs:['https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80','https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=300&q=80','https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=300&q=80'], host:{name:'Omar Thiaw',img:'https://i.pravatar.cc/80?img=14',sub:'Répond en < 1h'}, features:['Jardin','WiFi','Parking','Gardien'], desc:'Villa idéale pour famille avec grand jardin arboré. Quartier résidentiel et sécurisé.' },
+  { id:6, type:'Appartement', title:'Penthouse vue mer', location:'N\'Gor, Dakar', price:'400 000', per:'mois', beds:3, baths:2, area:130, rating:5.0, reviews:7, img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80', verified:true, imgs:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300&q=80','https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300&q=80'], host:{name:'Aïssatou Camara',img:'https://i.pravatar.cc/80?img=45',sub:'Hôte Superstar · Répond en < 30min'}, features:['Vue mer','Piscine','WiFi','Parking','Clim'], desc:'Penthouse d\'exception au dernier étage avec vue panoramique sur l\'Atlantique. Prestations 5 étoiles.' },
+];
+
+const hotels = [
+  { id:101, title:'Hôtel Étoile de Mer', location:'Corniche, Dakar', price:'45 000', per:'nuit', stars:5, rating:4.9, reviews:312, img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80', amenities:['Piscine','Restaurant','Spa','WiFi'], desc:'Hôtel de luxe en bord de mer avec piscine à débordement.' },
+  { id:102, title:'Le Baobab Boutique Hotel', location:'Plateau, Dakar', price:'28 000', per:'nuit', stars:4, rating:4.7, reviews:189, img:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80', amenities:['Restaurant','WiFi','Gym','Bar'], desc:'Hôtel boutique au charme africain au cœur de la ville.' },
+  { id:103, title:'Résidence Les Palmiers', location:'Saly, Sénégal', price:'18 000', per:'nuit', stars:3, rating:4.4, reviews:94, img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80', amenities:['Piscine','WiFi','Plage privée'], desc:'Résidence de charme à Saly avec accès direct à la plage.' },
+];
+
+const testimonials = [
+  { name:'Aïssatou K.', sub:'Locataire', img:'https://i.pravatar.cc/80?img=47', text:'NIDO m\'a permis de trouver mon appartement en moins de 48h. La messagerie directe avec le propriétaire est vraiment pratique !', stars:5 },
+  { name:'Jean-Michel D.', sub:'Propriétaire', img:'https://i.pravatar.cc/80?img=33', text:'J\'ai publié mon annonce le matin et j\'avais déjà 5 demandes le soir. Interface incroyable et très facile à utiliser.', stars:5 },
+  { name:'Mariama B.', sub:'Voyageuse', img:'https://i.pravatar.cc/80?img=44', text:'Réservation d\'hôtel ultra simple. J\'ai reçu la confirmation en quelques minutes. Je recommande à 100% !', stars:5 },
+  { name:'Oumar F.', sub:'Locataire', img:'https://i.pravatar.cc/80?img=15', text:'Le système de notation des propriétaires est super utile. On sait exactement à qui on a affaire avant de louer.', stars:4 },
+  { name:'Cécile M.', sub:'Expat', img:'https://i.pravatar.cc/80?img=5', text:'Nouvellement arrivée au Sénégal, NIDO m\'a tout facilité. Tri par quartier, photos, avis — tout y est.', stars:5 },
+  { name:'Ibrahima S.', sub:'Hôtelier', img:'https://i.pravatar.cc/80?img=22', text:'Mes réservations ont augmenté de 60% depuis que je suis sur NIDO. La plateforme est un vrai accélérateur.', stars:5 },
+];
+
+// ─── RENDER ───
+function renderListings(filter='Tous') {
+  const grid = document.getElementById('listings-grid');
+  const filtered = filter === 'Tous' ? listings : listings.filter(l => l.type === filter);
+  grid.innerHTML = filtered.map(l => `
+    <div class="listing-card" onclick="openDetail(${l.id})">
+      <div class="card-img">
+        <img src="${l.img}" alt="${l.title}" loading="lazy">
+        <div class="card-type-badge"><span class="badge">${l.type}</span></div>
+        <div class="card-fav" id="fav-${l.id}" onclick="event.stopPropagation();toggleFav(${l.id})"><i class="fas fa-heart"></i></div>
+      </div>
+      <div class="card-body">
+        <div class="card-price"><span class="card-price-num">${l.price} XOF</span><span class="card-price-per">/ ${l.per}</span></div>
+        <div class="card-title">${l.title}</div>
+        <div class="card-location"><i class="fas fa-map-marker-alt" style="color:var(--gold);font-size:11px"></i>${l.location}</div>
+        <div class="card-meta">
+          <div class="card-meta-item"><i class="fas fa-bed"></i>${l.beds} ch.</div>
+          <div class="card-meta-item"><i class="fas fa-bath"></i>${l.baths} sdb</div>
+          <div class="card-meta-item"><i class="fas fa-vector-square"></i>${l.area} m²</div>
+          <div class="card-rating" style="margin-left:auto"><i class="fas fa-star"></i>${l.rating} <span style="color:var(--muted);font-size:11px;font-weight:400">(${l.reviews})</span></div>
+        </div>
+      </div>
+      ${l.verified ? '<div class="card-verified"><i class="fas fa-check"></i></div>' : ''}
+    </div>
+  `).join('');
+}
+
+function renderHotels() {
+  const grid = document.getElementById('hotels-grid');
+  grid.innerHTML = hotels.map(h => `
+    <div class="hotel-card" onclick="openHotelDetail(${h.id})">
+      <div class="hotel-img"><img src="${h.img}" alt="${h.title}" loading="lazy"></div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="hotel-stars">${'<i class="fas fa-star"></i>'.repeat(h.stars)}</div>
+          <div class="card-rating"><i class="fas fa-star"></i>${h.rating} <span style="color:var(--muted);font-size:11px;font-weight:400">(${h.reviews})</span></div>
+        </div>
+        <div class="card-title">${h.title}</div>
+        <div class="card-location"><i class="fas fa-map-marker-alt" style="color:var(--accent);font-size:11px"></i>${h.location}</div>
+        <div class="hotel-amenities">${h.amenities.map(a=>`<span class="amenity"><i class="fas fa-check"></i>${a}</span>`).join('')}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border)">
+          <div class="card-price"><span class="card-price-num" style="font-size:20px;color:var(--accent)">${h.price} XOF</span><span class="card-price-per">/ ${h.per}</span></div>
+          <button class="btn btn-primary" style="padding:8px 16px;font-size:12px" onclick="event.stopPropagation();openBooking('${h.title}')">Réserver</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTestimonials() {
+  const grid = document.getElementById('testimonials-grid');
+  grid.innerHTML = testimonials.map(t => `
+    <div class="testimonial">
+      <div class="test-header">
+        <img src="${t.img}" class="test-avatar" alt="">
+        <div><div class="test-name">${t.name}</div><div class="test-sub">${t.sub}</div></div>
+      </div>
+      <p class="test-text">"${t.text}"</p>
+      <div class="test-stars">${'<i class="fas fa-star"></i>'.repeat(t.stars)}</div>
+    </div>
+  `).join('');
+}
+
+// ─── FILTER ───
+function filterListings(type) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target && event.target.classList && event.target.classList.add('active');
+  renderListings(type);
+}
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderListings(this.textContent.trim() === 'Tous' ? 'Tous' : this.textContent.trim().replace(/s$/,''));
+  });
+});
+
+// ─── DETAIL MODAL ───
+function openDetail(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  document.getElementById('detail-content').innerHTML = `
+    <button class="modal-close" onclick="closeModal('detail-modal')" style="top:14px;right:14px;z-index:10"><i class="fas fa-times"></i></button>
+    <div class="detail-imgs">
+      <img src="${l.imgs[0]}" alt="">
+      <div class="detail-right-imgs">
+        <img src="${l.imgs[1]}" alt="">
+        <img src="${l.imgs[2]}" alt="">
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-header">
+        <div>
+          <span class="badge">${l.type}</span>
+          <div class="card-title" style="font-size:22px;margin-top:8px;white-space:normal">${l.title}</div>
+          <div class="card-location" style="margin-top:6px"><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i>${l.location}</div>
+          <div class="card-rating" style="margin-top:8px"><i class="fas fa-star"></i>${l.rating} <span class="muted">(${l.reviews} avis)</span></div>
+        </div>
+        <div class="detail-price-block">
+          <div class="detail-price">${l.price} <span style="font-size:18px">XOF</span></div>
+          <div class="muted" style="font-size:13px">par ${l.per}</div>
+        </div>
+      </div>
+      <div class="detail-features">
+        <div class="feature-item"><i class="fas fa-bed"></i>${l.beds} chambre${l.beds>1?'s':''}</div>
+        <div class="feature-item"><i class="fas fa-bath"></i>${l.baths} salle${l.baths>1?'s':''} de bain</div>
+        <div class="feature-item"><i class="fas fa-vector-square"></i>${l.area} m²</div>
+        ${l.features.map(f=>`<div class="feature-item"><i class="fas fa-check" style="color:var(--green)"></i>${f}</div>`).join('')}
+      </div>
+      <p style="font-size:14px;color:rgba(244,241,235,0.75);line-height:1.8;margin:16px 0">${l.desc}</p>
+      <div class="host-row">
+        <img src="${l.host.img}" class="host-avatar">
+        <div class="host-info">
+          <div class="host-name">${l.host.name}</div>
+          <div class="host-sub">${l.host.sub}</div>
+        </div>
+        <button class="btn btn-ghost" style="font-size:12px" onclick="openModal('messages-modal')"><i class="fas fa-envelope"></i> Contacter</button>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-gold" style="flex:1" onclick="closeModal('detail-modal');openBooking('${l.title}')"><i class="fas fa-calendar-check"></i> Réserver</button>
+        <button class="btn btn-ghost" onclick="openModal('messages-modal')"><i class="fas fa-envelope"></i></button>
+        <button class="btn btn-ghost" onclick="openModal('review-modal');document.getElementById('review-target').textContent='${l.title}'"><i class="fas fa-star"></i></button>
+        <button class="btn btn-ghost" onclick="showToast('Signalement envoyé')"><i class="fas fa-flag"></i></button>
+      </div>
+    </div>
+  `;
+  openModal('detail-modal');
+}
+
+function openHotelDetail(id) {
+  const h = hotels.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('detail-content').innerHTML = `
+    <button class="modal-close" onclick="closeModal('detail-modal')" style="top:14px;right:14px;z-index:10"><i class="fas fa-times"></i></button>
+    <div style="height:240px;overflow:hidden"><img src="${h.img}" style="width:100%;height:100%;object-fit:cover"></div>
+    <div class="detail-body">
+      <div class="detail-header">
+        <div>
+          <div class="hotel-stars">${'<i class="fas fa-star"></i>'.repeat(h.stars)}</div>
+          <div class="card-title" style="font-size:22px;margin-top:8px;white-space:normal">${h.title}</div>
+          <div class="card-location" style="margin-top:6px"><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i>${h.location}</div>
+          <div class="card-rating" style="margin-top:8px"><i class="fas fa-star"></i>${h.rating} <span class="muted">(${h.reviews} avis)</span></div>
+        </div>
+        <div class="detail-price-block">
+          <div class="detail-price" style="color:var(--accent)">${h.price} <span style="font-size:18px">XOF</span></div>
+          <div class="muted" style="font-size:13px">par ${h.per}</div>
+        </div>
+      </div>
+      <p style="font-size:14px;color:rgba(244,241,235,0.75);line-height:1.8;margin:16px 0">${h.desc}</p>
+      <div class="hotel-amenities" style="margin:16px 0">${h.amenities.map(a=>`<span class="amenity" style="font-size:13px;padding:6px 14px"><i class="fas fa-check"></i>${a}</span>`).join('')}</div>
+      <div class="detail-actions">
+        <button class="btn btn-primary" style="flex:1" onclick="closeModal('detail-modal');openBooking('${h.title}')"><i class="fas fa-calendar-check"></i> Réserver une chambre</button>
+        <button class="btn btn-ghost" onclick="openModal('messages-modal')"><i class="fas fa-envelope"></i></button>
+        <button class="btn btn-ghost" onclick="openModal('review-modal')"><i class="fas fa-star"></i></button>
+      </div>
+    </div>
+  `;
+  openModal('detail-modal');
+}
+
+// ─── MODAL SYSTEM ───
+function openModal(id) {
+  document.querySelectorAll('.overlay').forEach(o => { o.classList.remove('show'); });
+  document.getElementById(id).classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+  document.body.style.overflow = '';
+}
+function closeOnOverlay(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.querySelectorAll('.overlay.show').forEach(o => o.classList.remove('show')); document.body.style.overflow = ''; } });
+
+// ─── AUTH ───
+let isLoggedIn = false;
+function simulateGoogleLogin() {
+  const all = document.querySelectorAll('.overlay.show');
+  all.forEach(o => o.classList.remove('show'));
+  document.body.style.overflow = '';
+  isLoggedIn = true;
+  document.getElementById('nav-actions').style.display = 'none';
+  document.getElementById('nav-user').style.display = 'flex';
+  showToast('Connexion réussie ! Bienvenue, Amadou 👋');
+}
+function simulateLogin() { simulateGoogleLogin(); }
+function logout() {
+  isLoggedIn = false;
+  document.getElementById('nav-user').style.display = 'none';
+  document.getElementById('nav-actions').style.display = 'flex';
+  closeDropdown();
+  showToast('Déconnexion réussie');
+}
+
+// ─── DROPDOWN & NOTIFS ───
+function toggleDropdown() {
+  document.getElementById('user-dropdown').classList.toggle('show');
+  document.getElementById('notif-panel').classList.remove('show');
+}
+function closeDropdown() { document.getElementById('user-dropdown').classList.remove('show'); }
+function toggleNotif() {
+  document.getElementById('notif-panel').classList.toggle('show');
+  document.getElementById('user-dropdown').classList.remove('show');
+  document.querySelector('.notif-dot').style.display = 'none';
+}
+function clearNotifs() {
+  document.getElementById('notif-panel').querySelectorAll('.notif-item').forEach(i => i.style.opacity = '.4');
+  showToast('Toutes les notifications lues');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#user-dropdown') && !e.target.closest('.avatar-nav')) closeDropdown();
+  if (!e.target.closest('#notif-panel') && !e.target.closest('#notif-btn')) document.getElementById('notif-panel').classList.remove('show');
+});
+
+// ─── FAV ───
+const favs = new Set();
+function toggleFav(id) {
+  const btn = document.getElementById('fav-'+id);
+  if (favs.has(id)) { favs.delete(id); btn.classList.remove('active'); showToast('Retiré des favoris'); }
+  else { favs.add(id); btn.classList.add('active'); showToast('Ajouté aux favoris ❤️'); }
+}
+
+// ─── BOOKING ───
+function openBooking(title) {
+  document.getElementById('booking-title').textContent = title;
+  const today = new Date(); const next = new Date(today); next.setDate(today.getDate()+30);
+  document.getElementById('checkin').value = today.toISOString().split('T')[0];
+  document.getElementById('checkout').value = next.toISOString().split('T')[0];
+  openModal('booking-modal');
+}
+function confirmBooking() {
+  closeModal('booking-modal');
+  showToast('Réservation confirmée ! 🎉');
+}
+
+// ─── POST ───
+function publishAnnonce() {
+  closeModal('post-modal');
+  showToast('Annonce publiée avec succès ! 🚀');
+}
+
+// ─── REVIEW ───
+function submitReview() { closeModal('review-modal'); showToast('Avis publié ! Merci ⭐'); }
+function setRating(n) {
+  document.querySelectorAll('#star-rating i').forEach((s,i) => {
+    s.style.color = i < n ? 'var(--gold)' : 'var(--muted)';
+  });
+}
+
+// ─── MESSAGES ───
+function sendMessage() {
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const msgs = document.getElementById('msg-messages');
+  const div = document.createElement('div');
+  div.style.alignSelf = 'flex-end';
+  div.innerHTML = `<div class="msg-bubble me">${text}</div><div class="msg-time" style="text-align:right">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  msgs.appendChild(div);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const rep = document.createElement('div');
+    rep.innerHTML = `<div class="msg-bubble them">Merci pour votre message, je vous réponds dès que possible !</div><div class="msg-time">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>`;
+    msgs.appendChild(rep);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+function sendOnEnter(e) { if (e.key === 'Enter') sendMessage(); }
+function selectContact(el, name) {
+  document.querySelectorAll('.msg-contact').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('msg-contact-name').textContent = name;
+  el.querySelector('.msg-unread') && el.querySelector('.msg-unread').remove();
+}
+function openMessagesFromProfile() { closeModal('profile-modal'); openModal('messages-modal'); }
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── SCROLL ───
+function scrollToSection(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(201,168,76,0.15)' : 'var(--card-border)';
+});
+
+// ─── PROFILE TAB ───
+function switchTab(el) {
+  document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── INIT ───
+renderListings();
+renderHotels();
+renderTestimonials();
+</script>
+</body>
+</html>
